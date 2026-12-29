@@ -1,0 +1,415 @@
+/* ==========================================================================
+   TRUE LIQUID GLASS & OPEN GEOMETRIC GRID OPTICAL SYSTEM
+   Strict compliance: warm-white + natural pastels only, zero blue/purple.
+   ========================================================================== */
+
+/* 1. Edge-to-Edge Architectural Grid */
+.geo-grid-layer {
+  position: fixed;
+  inset: -48px;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size:
+    48px 48px,
+    48px 48px,
+    192px 192px,
+    192px 192px;
+}
+
+.geo-grid-layer--animated {
+  will-change: transform;
+  animation: grid-drift 64s linear infinite;
+}
+
+.geo-grid-crosshairs {
+  position: fixed;
+  inset: -48px;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 0 0, var(--grid-cross) 1.5px, transparent 1.7px);
+  background-size: 192px 192px;
+  opacity: 0.72;
+}
+
+.geo-grid-crosshairs--animated {
+  will-change: transform;
+  animation: grid-drift 64s linear infinite;
+}
+
+/* Subtle warm optical illumination near desktop cursor (pure white + soft peach) */
+.geo-grid-pointer-light {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    440px circle at var(--pointer-x) var(--pointer-y),
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(244, 197, 168, 0.16) 38%,
+    rgba(241, 163, 151, 0.06) 62%,
+    transparent 78%
+  );
+  transition: opacity 0.4s ease;
+}
+
+@keyframes grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(48px, 48px, 0);
+  }
+}
+
+/* 2. True Liquid Glass Material Core
+   Avoid heavy filter: drop-shadow() wrapping backdrop-filter layers during scroll —
+   keeps GPU compositing locked at 60-120fps across desktop, tablet, and phone. */
+.lg-wrapper {
+  position: relative;
+}
+
+.lg-wrapper--elevated {
+  position: relative;
+}
+
+.lg-wrapper--subtle {
+  position: relative;
+}
+
+.lg-surface {
+  position: relative;
+  overflow: hidden;
+  /* Visibly translucent optical white glass over Warm Linen (#EBE7DD):
+     grid remains clearly perceptible while text gets bright, crisp legibility */
+  background:
+    linear-gradient(
+      132deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(255, 255, 255, 0.36) 44%,
+      rgba(252, 250, 246, 0.44) 72%,
+      rgba(255, 255, 255, 0.66) 100%
+    );
+  -webkit-backdrop-filter: blur(11px) saturate(120%);
+  backdrop-filter: blur(11px) saturate(120%);
+  box-shadow:
+    0 12px 28px var(--glass-shadow-ambient),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.76),
+    inset 0 -1.5px 0 rgba(125, 114, 98, 0.24),
+    inset -1px 0 0 rgba(125, 114, 98, 0.16);
+}
+
+.lg-surface--elevated {
+  background:
+    linear-gradient(
+      136deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(255, 255, 255, 0.48) 46%,
+      rgba(244, 197, 168, 0.14) 74%,
+      rgba(255, 255, 255, 0.74) 100%
+    );
+  -webkit-backdrop-filter: blur(14px) saturate(124%);
+  backdrop-filter: blur(14px) saturate(124%);
+  box-shadow:
+    0 18px 36px var(--glass-shadow-deep),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.82),
+    inset 0 -2px 0 rgba(120, 108, 92, 0.25),
+    inset -1.5px 0 0 rgba(120, 108, 92, 0.16);
+}
+
+.lg-surface--subtle {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.64) 0%,
+      rgba(255, 255, 255, 0.28) 52%,
+      rgba(255, 255, 255, 0.52) 100%
+    );
+  -webkit-backdrop-filter: blur(8px) saturate(116%);
+  backdrop-filter: blur(8px) saturate(116%);
+  box-shadow:
+    0 8px 18px rgba(45, 40, 32, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 rgba(125, 114, 98, 0.18);
+}
+
+/* Warm coral / peach optical tint accent variant (restrained, never solid) */
+.lg-surface--coral {
+  background:
+    linear-gradient(
+      132deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(241, 163, 151, 0.20) 48%,
+      rgba(244, 197, 168, 0.18) 78%,
+      rgba(255, 255, 255, 0.64) 100%
+    );
+}
+
+/* Directional specular reflection streak across the glass plane */
+.lg-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      114deg,
+      rgba(255, 255, 255, 0.64) 0%,
+      rgba(255, 255, 255, 0.18) 16%,
+      transparent 30%,
+      transparent 68%,
+      rgba(255, 255, 255, 0.26) 84%,
+      rgba(244, 197, 168, 0.14) 100%
+    );
+  opacity: 0.85;
+}
+
+/* Slow ambient light sheen + subtle edge refraction band */
+.lg-sheen {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    108deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(244, 197, 168, 0.12) 53%,
+    transparent 62%
+  );
+  transform: translateX(-65%) rotate(2deg);
+  animation: glass-sheen-glide 15s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes glass-sheen-glide {
+  0%, 18% {
+    transform: translateX(-65%) rotate(2deg);
+  }
+  52%, 66% {
+    transform: translateX(65%) rotate(2deg);
+  }
+  100% {
+    transform: translateX(-65%) rotate(2deg);
+  }
+}
+
+/* Interactive pointer-following specular gloss inside glass panel */
+.lg-pointer-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    260px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(244, 197, 168, 0.14) 42%,
+    transparent 74%
+  );
+}
+
+.lg-surface:hover .lg-pointer-gloss {
+  opacity: 1;
+}
+
+/* 3. Varied Engineered Geometric Shapes (anti-rounded-rectangle rule) */
+.lg-shape-chamfer {
+  clip-path: polygon(
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%,
+    0 calc(100% - 20px),
+    0 20px
+  );
+}
+
+.lg-shape-chamfer-sm {
+  clip-path: polygon(
+    11px 0,
+    calc(100% - 11px) 0,
+    100% 11px,
+    100% calc(100% - 11px),
+    calc(100% - 11px) 100%,
+    11px 100%,
+    0 calc(100% - 11px),
+    0 11px
+  );
+}
+
+.lg-shape-asymmetric {
+  clip-path: polygon(
+    28px 0,
+    100% 0,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    0 100%,
+    0 28px
+  );
+}
+
+.lg-shape-trapezoid {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+}
+
+.lg-shape-octagon {
+  clip-path: polygon(
+    24% 0%,
+    76% 0%,
+    100% 24%,
+    100% 76%,
+    76% 100%,
+    24% 100%,
+    0% 76%,
+    0% 24%
+  );
+}
+
+.lg-shape-sharp {
+  border-radius: 0px;
+}
+
+/* 4. Open-Corner Architectural Frame (bare grid, no glass fill) */
+.open-corner-frame {
+  position: relative;
+}
+
+.open-corner-frame::before,
+.open-corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.open-corner-frame::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid var(--ink-primary);
+  border-left: 1.5px solid var(--ink-primary);
+}
+
+.open-corner-frame::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid var(--accent-coral-deep);
+  border-right: 1.5px solid var(--accent-coral-deep);
+}
+
+/* 5. Orbital & Floating Keyframes (GPU-composited only) */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes float-organic-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, -9px, 0);
+  }
+}
+
+@keyframes float-organic-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4px, 8px, 0);
+  }
+}
+
+@keyframes spin-independent {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sway-independent {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* 6. Solid Fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-surface,
+  .lg-surface--elevated,
+  .lg-surface--subtle {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(248, 247, 242, 0.90)
+    );
+  }
+}
+
+/* 7. Mobile performance budget: gentler blur radius & hide pointer light */
+@media (max-width: 767px) {
+  .lg-surface {
+    -webkit-backdrop-filter: blur(10px) saturate(115%);
+    backdrop-filter: blur(10px) saturate(115%);
+  }
+
+  .lg-surface--elevated {
+    -webkit-backdrop-filter: blur(13px) saturate(118%);
+    backdrop-filter: blur(13px) saturate(118%);
+  }
+
+  .geo-grid-pointer-light {
+    display: none;
+  }
+}
+
+/* 8. Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .geo-grid-layer,
+  .geo-grid-crosshairs,
+  .lg-sheen {
+    animation: none !important;
+  }
+
+  .geo-grid-pointer-light {
+    display: none;
+  }
+}

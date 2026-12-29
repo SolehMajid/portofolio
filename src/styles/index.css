@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "./liquid-glass.css";
+
+:root {
+  /* Approved Warm Stone/Linen & Natural Pastel Palette — ZERO BLUE, ZERO PURPLE */
+  --bg-canvas: #EBE7DD;
+  --surface-bright: #FFFFFF;
+  --ink-primary: #1E1D1B;
+  --ink-secondary: #57534C;
+  --ink-muted: #757067;
+
+  /* Accents */
+  --accent-coral: #F1A397;
+  --accent-coral-deep: #C96A5C;
+  --accent-peach: #F4C5A8;
+  --accent-sage: #B8CBB8;
+  --accent-sage-deep: #4F6B4F;
+  --accent-butter: #EFE2A8;
+
+  /* Architectural Grid — tuned for crisp optical transmission on #EBE7DD */
+  --grid-major: #C5BFB1;
+  --grid-minor: #D7D2C6;
+  --grid-cross: #A7A090;
+
+  /* Glass Optical Tokens */
+  --glass-edge-bright: rgba(255, 255, 255, 0.92);
+  --glass-edge-soft: rgba(255, 255, 255, 0.64);
+  --glass-thickness: rgba(120, 108, 92, 0.22);
+  --glass-shadow-ambient: rgba(34, 30, 24, 0.10);
+  --glass-shadow-deep: rgba(34, 30, 24, 0.15);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Pointer tracking defaults */
+  --pointer-x: 50vw;
+  --pointer-y: 35vh;
+}
+
+@layer base {
+  html {
+    /* Deliberately keep auto so programmatic GSAP scroll never fights native CSS smooth scroll */
+    scroll-behavior: auto;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+
+  /* Accessible visible focus states — warm charcoal + soft coral, zero blue */
+  :focus-visible {
+    outline: 2px solid var(--accent-coral-deep);
+    outline-offset: 3px;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: rgba(241, 163, 151, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom subtle warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E2DDD2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BEB8A9;
+  border: 2px solid #E2DDD2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F1A397;
+}
