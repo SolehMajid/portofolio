@@ -92,8 +92,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ locale, reducedM
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#43403B]">
               {locale === 'id'
-                ? 'Tertarik berkolaborasi di proyek web interaktif, peran full-stack, atau sekadar berdiskusi teknis? Kirim pesan langsung atau salin alamat email saya.'
-                : 'Interested in collaborating on interactive web products, full-stack roles, or technical discussions? Send a quick note or copy my email directly.'}
+                ? 'Tertarik berkolaborasi di proyek Data Analisis, pengembangan Backend, atau sekadar berdiskusi teknis? Kirim pesan langsung atau salin alamat email saya.'
+                : 'Interested in collaborating on Data Analysis projects, Backend engineering, or technical discussions? Send a quick note or copy my email directly.'}
             </p>
 
             {/* Quick Mailto Composer */}

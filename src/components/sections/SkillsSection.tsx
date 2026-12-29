@@ -158,7 +158,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ locale, reducedMot
                     </div>
 
                     {/* Practical Context */}
-                    <p className="text-sm leading-relaxed text-[#43403B] md:col-span-5">
+                    <p className="text-xs leading-relaxed text-[#43403B] sm:text-sm md:col-span-5">
                       {skill.usage[locale]}
                     </p>
                   </motion.div>

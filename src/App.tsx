@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PORTFOLIO_DATA, type Locale } from './data/portfolio';
@@ -10,22 +10,11 @@ import { GeometricGridCanvas } from './components/ui/GeometricGridCanvas';
 import { StartExperience } from './components/intro/StartExperience';
 import { SpatialNav } from './components/nav/SpatialNav';
 import { ProfileOrbitSection } from './components/sections/ProfileOrbitSection';
-
-const AboutSection = lazy(() =>
-  import('./components/sections/AboutSection').then((m) => ({ default: m.AboutSection }))
-);
-const SkillsSection = lazy(() =>
-  import('./components/sections/SkillsSection').then((m) => ({ default: m.SkillsSection }))
-);
-const ProjectsSection = lazy(() =>
-  import('./components/sections/ProjectsSection').then((m) => ({ default: m.ProjectsSection }))
-);
-const ExperienceSection = lazy(() =>
-  import('./components/sections/ExperienceSection').then((m) => ({ default: m.ExperienceSection }))
-);
-const ContactSection = lazy(() =>
-  import('./components/sections/ContactSection').then((m) => ({ default: m.ContactSection }))
-);
+import { AboutSection } from './components/sections/AboutSection';
+import { SkillsSection } from './components/sections/SkillsSection';
+import { ProjectsSection } from './components/sections/ProjectsSection';
+import { ExperienceSection } from './components/sections/ExperienceSection';
+import { ContactSection } from './components/sections/ContactSection';
 
 const SECTION_IDS = PORTFOLIO_DATA.nav.map((item) => item.id);
 
@@ -47,7 +36,7 @@ export const App: React.FC = () => {
   // Active section tracker for Spatial HUD
   const activeSection = useActiveSection(SECTION_IDS, hasEntered);
 
-  // Cinematic Guided Auto-Play Tour (user-first override)
+  // Viewport-adaptive Guided Tour (auto-paginates tall sections on phones/tablets)
   const tour = useGuidedTour({ enabled: hasEntered, reducedMotion });
 
   // Lock body scroll only while the Start Experience gate is active
@@ -56,8 +45,7 @@ export const App: React.FC = () => {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
-      // Refresh ScrollTrigger measurements once lazy sections settle
-      const timer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+      const timer = window.setTimeout(() => ScrollTrigger.refresh(), 220);
       return () => window.clearTimeout(timer);
     }
     return () => {
@@ -70,8 +58,8 @@ export const App: React.FC = () => {
       setHasEntered(true);
       window.scrollTo({ top: 0, behavior: 'auto' });
       if (autoPlay) {
-        // Gentle beat so Profile fades in calmly before the tour clock starts
-        window.setTimeout(() => tour.startTour(0), 520);
+        // Wait briefly so all sections render & measure exact heights for adaptive mobile pagination
+        window.setTimeout(() => tour.startTour(0), 540);
       } else {
         tour.stopTour();
       }
@@ -155,25 +143,16 @@ export const App: React.FC = () => {
                 tourSpotlightTechId={tour.activeSpotlightTechId}
                 onUserInteract={handleUserTakeover}
               />
-
-              <Suspense
-                fallback={
-                  <div className="mx-auto max-w-6xl px-6 py-16 font-mono-tech text-xs text-[#57534C]">
-                    {locale === 'id' ? 'Memuat ruang kerja...' : 'Loading workspace...'}
-                  </div>
-                }
-              >
-                <AboutSection locale={locale} reducedMotion={reducedMotion} />
-                <SkillsSection locale={locale} reducedMotion={reducedMotion} />
-                <ProjectsSection
-                  locale={locale}
-                  reducedMotion={reducedMotion}
-                  tourProjectIndex={tour.activeTourProjectIndex}
-                  onUserInteract={handleUserTakeover}
-                />
-                <ExperienceSection locale={locale} reducedMotion={reducedMotion} />
-                <ContactSection locale={locale} reducedMotion={reducedMotion} />
-              </Suspense>
+              <AboutSection locale={locale} reducedMotion={reducedMotion} />
+              <SkillsSection locale={locale} reducedMotion={reducedMotion} />
+              <ProjectsSection
+                locale={locale}
+                reducedMotion={reducedMotion}
+                tourProjectIndex={tour.activeTourProjectIndex}
+                onUserInteract={handleUserTakeover}
+              />
+              <ExperienceSection locale={locale} reducedMotion={reducedMotion} />
+              <ContactSection locale={locale} reducedMotion={reducedMotion} />
             </motion.main>
           </>
         )}

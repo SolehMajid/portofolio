@@ -375,7 +375,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   {proj.title}
                 </p>
                 <p className="mt-0.5 truncate font-display text-[11px] font-semibold sm:hidden">
-                  {proj.title.split(' ')[0]}
+                  {proj.shortTitle}
                 </p>
                 {isActive && (
                   <motion.span

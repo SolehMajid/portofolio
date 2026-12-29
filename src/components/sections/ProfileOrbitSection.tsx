@@ -313,6 +313,7 @@ export const ProfileOrbitSection: React.FC<ProfileOrbitSectionProps> = ({
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
         {/* LEFT: Overlapping Liquid Glass Profile Composition */}
         <motion.div
+          id="profile-card"
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
@@ -598,14 +599,14 @@ export const ProfileOrbitSection: React.FC<ProfileOrbitSectionProps> = ({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="open-corner-frame mx-auto max-w-sm px-4 py-3 text-center"
+                  className="open-corner-frame mx-auto max-w-sm px-5 py-3 text-center"
                 >
-                  <p className="inline-flex items-center gap-2 font-mono-tech text-[11px] text-[#57534C]">
-                    <UiIcon name="drag" size={14} className="text-[#D97E70]" />
+                  <p className="inline-flex items-center justify-center gap-2 font-mono-tech text-[11px] leading-snug text-[#57534C]">
+                    <UiIcon name="drag" size={14} className="shrink-0 text-[#D97E70]" />
                     <span>
                       {locale === 'id'
-                        ? 'Ketuk atau seret logo di orbit untuk inspeksi teknologi'
-                        : 'Tap or drag any orbiting logo to inspect its role'}
+                        ? 'Ketuk atau seret logo di orbit untuk inspeksi'
+                        : 'Tap or drag any orbiting logo to inspect'}
                     </span>
                   </p>
                 </motion.div>

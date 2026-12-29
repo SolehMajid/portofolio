@@ -48,6 +48,8 @@ export interface ProjectItem {
   id: string;
   code: string;
   title: string;
+  /** Compact 1-word label for mobile project selector tabs */
+  shortTitle: string;
   subtitle: LocalizedText;
   summary: LocalizedText;
   challenge: LocalizedText;
@@ -475,6 +477,7 @@ export const PORTFOLIO_DATA = {
       id: 'proj-psd-audio',
       code: 'PRJ // 01',
       title: 'Klasifikasi Suara Sawmill',
+      shortTitle: 'Sawmill',
       subtitle: {
         id: 'Pipeline Analisis Sinyal Audio Sawmill vs Non-Sawmill & Flask API',
         en: 'Sawmill vs Non-Sawmill Audio Classification Pipeline & Flask API',
@@ -512,6 +515,7 @@ export const PORTFOLIO_DATA = {
       id: 'proj-psd-citra',
       code: 'PRJ // 02',
       title: 'Klasifikasi Kerapian Sepatu',
+      shortTitle: 'Sepatu',
       subtitle: {
         id: 'Ekstraksi Fitur Citra Klasik (GLCM & RGB) & Aplikasi Streamlit',
         en: 'Classical Image Feature Extraction (GLCM & RGB) & Streamlit App',
@@ -549,6 +553,7 @@ export const PORTFOLIO_DATA = {
       id: 'proj-ecommerce',
       code: 'PRJ // 03',
       title: 'Squashy E-Commerce',
+      shortTitle: 'Squashy',
       subtitle: {
         id: 'Platform E-Commerce PHP 8 + MySQL 8 dengan Midtrans & RajaOngkir',
         en: 'PHP 8 + MySQL 8 E-Commerce Backend with Midtrans & RajaOngkir',
@@ -586,6 +591,7 @@ export const PORTFOLIO_DATA = {
       id: 'proj-toko-umkm',
       code: 'PRJ // 04',
       title: 'Toko Rejeki Moro (UMKM)',
+      shortTitle: 'Rejeki',
       subtitle: {
         id: 'Sistem Website & Manajemen Operasional Toko UMKM',
         en: 'Web Storefront & Operational Management System for Local MSME',
@@ -665,11 +671,11 @@ export const PORTFOLIO_DATA = {
       },
       highlights: {
         id: [
-          'Merancang skema database MySQL 8 (`squashy_db.sql`), autentikasi SHA-256, & callback Midtrans',
+          'Merancang skema database MySQL 8 (squashy_db.sql), autentikasi SHA-256, & callback Midtrans',
           'Membangun sistem web Toko Rejeki Moro untuk membantu operasional dan katalog digital UMKM',
         ],
         en: [
-          'Designed the MySQL 8 schema (`squashy_db.sql`), SHA-256 auth, and Midtrans webhook handlers',
+          'Designed the MySQL 8 schema (squashy_db.sql), SHA-256 auth, and Midtrans webhook handlers',
           'Developed the Toko Rejeki Moro web platform supporting local MSME catalog and order operations',
         ],
       },
